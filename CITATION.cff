@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use G3E Vision in your research, please cite it using the metadata below."
+title: "G3E Vision"
+version: "0.1.0"
+type: software
+authors:
+  - family-names: "Kawurem"
+    given-names: "Godsave Ogbidor"
+license: MIT
+abstract: >-
+  G3E Vision is a lightweight computer vision research and deployment framework for
+  visual anomaly and event detection, with an emphasis on efficient temporal modelling,
+  portable model artifacts, and offline inference. It provides leakage-free dataset
+  splitting, a MobileNetV3-Small based clip classifier with selectable temporal modules,
+  training and evaluation pipelines, ONNX export, and a video/webcam inference engine
+  with local event logging and configurable alerts.
+keywords:
+  - computer vision
+  - video anomaly detection
+  - lightweight models
+  - edge AI
+  - PyTorch
+# TODO(author): add these once they really exist. Do not invent them.
+# repository-code: "https://github.com/<your-username>/g3e-vision"
+# url: "<project website>"
+# date-released: "YYYY-MM-DD"   # set when you publish a release
+# doi: "<only after a DOI has been minted, e.g. via Zenodo>"

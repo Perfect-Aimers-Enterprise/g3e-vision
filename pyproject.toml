@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g3e-vision"
+dynamic = ["version"]
+description = "A lightweight visual anomaly and event detection research and deployment framework."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Godsave Ogbidor Kawurem" }
+]
+keywords = ["computer-vision", "anomaly-detection", "pytorch", "edge-ai", "video"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "opencv-python-headless>=4.8",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+onnx = ["onnx", "onnxruntime"]
+tensorboard = ["tensorboard"]
+hf = ["huggingface_hub"]
+dev = ["pytest", "ruff", "mypy", "build", "onnx", "onnxruntime", "tensorboard"]
+
+[project.scripts]
+g3e-vision = "g3e_vision.cli.main:main"
+
+# FIELDS REQUIRING INPUT FROM THE AUTHOR: replace before publishing.
+[project.urls]
+Homepage = "REPLACE_WITH_PROJECT_WEBSITE"
+Repository = "REPLACE_WITH_GITHUB_REPOSITORY"
+Documentation = "REPLACE_WITH_DOCUMENTATION_URL"
+
+[tool.setuptools.dynamic]
+version = { attr = "g3e_vision.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+ignore_missing_imports = true

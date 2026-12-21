@@ -1,0 +1,13 @@
+# Convenience file; pyproject.toml is the source of truth.
+numpy
+torch>=2.3
+torchvision>=0.18
+opencv-python-headless>=4.8
+pyyaml
+scikit-learn
+matplotlib
+tqdm
+# optional: ONNX export/runtime, TensorBoard
+onnx
+onnxruntime
+tensorboard

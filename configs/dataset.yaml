@@ -1,0 +1,38 @@
+# G3E Vision - dataset preparation (g3e-vision dataset prepare --config configs/dataset.yaml)
+# Author: Godsave Ogbidor Kawurem. Copyright (c) 2026 Godsave Ogbidor Kawurem.
+#
+# Datasets are NEVER downloaded automatically. Obtain each dataset yourself, check its
+# licence/terms, and point an adapter at the local copy. There is no implicit default dataset.
+# Video and image datasets must be prepared in separate runs.
+
+require_dataset_info: false   # set true for real data: refuses missing/placeholder metadata
+
+adapters:
+  - type: folder            # root/<class_name>/<video files>
+    root: dataset
+    source: custom          # unique name, recorded in report/manifest/artifact
+    info:                   # REQUIRED when require_dataset_info is true; write only what you confirmed
+      name: REPLACE_WITH_DATASET_NAME
+      source_url: REPLACE_WITH_SOURCE_URL
+      license: REPLACE_WITH_CONFIRMED_LICENCE_OR_TERMS
+      citation: REPLACE_WITH_CITATION
+    # class_map: {Fighting: violence, Abuse: violence, Documents: null}  # null excludes a folder
+    # unmapped: error          # keep | skip | error  for folders absent from class_map
+    # flat_label: normal       # folder holds loose videos of one class (no sub-folders)
+    # group_regex: "^(.+)_frame\\d+$"   # keep frames of one video together
+
+  # IMAGE track example (separate run, no temporal labels): image-level label from YOLO boxes
+  # - type: yolo_images
+  #   images_dir: D-Fire/train/images
+  #   labels_dir: D-Fire/train/labels
+  #   positive_label: fire_smoke
+  #   negative_label: normal
+  #   missing_label: skip      # skip | negative
+  #   source: dfire-train
+  #   info: {name: D-Fire, source_url: REPLACE, license: REPLACE, citation: REPLACE}
+
+split:
+  ratios: [0.70, 0.15, 0.15]   # train / validation / test (by original video, never by frame)
+  seed: 42
+
+output_dir: data_prepared

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data and artifacts (large, and datasets may not be redistributable)
+dataset/
+datasets/
+data_prepared/
+models/
+*.pt
+*.pth
+*.onnx
+runs/
+tensorboard/
+
+# Experiment outputs: keep the folder, ignore its contents unless you choose to commit a result
+results/*
+!results/.gitkeep
+
+# Runtime outputs of the inference pipeline
+evidence/
+alerts/
+out/
+*.jsonl
+
+# Secrets and local config
+.env
+*.key
+configs/*.local.yaml
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/

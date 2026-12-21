@@ -1,0 +1,29 @@
+# G3E Vision - inference (g3e-vision detect --model M --source S --config configs/inference.yaml)
+# Author: Godsave Ogbidor Kawurem. Copyright (c) 2026 Godsave Ogbidor Kawurem.
+# Detections are model predictions that require human review.
+
+detector:
+  threshold: 0.6        # minimum confidence for a non-normal class to count as positive
+  persistence: 2        # consecutive positive inferences needed to confirm an event
+  frame_stride: 2       # keep every Nth source frame in the temporal buffer
+  infer_stride: 2       # run the model every Nth buffered frame
+
+alerts:
+  enabled: true
+  camera_name: Front gate camera
+  camera_id: CAM-01
+  location_name: UNSET            # set your own location name
+  gps: null                       # e.g. [latitude, longitude]
+  security_contact: null          # your own contact; never commit real contact details
+  threshold: 0.6
+  monitored_categories: null      # null = every non-normal class; or e.g. [violence, fire_smoke]
+  cooldown_seconds: 30            # no repeat alert for the same category within this window
+  gap_seconds: 3
+  normal_class: normal
+  evidence_dir: evidence          # saves a still image per alert; null to disable
+  notifiers:
+    - type: console
+    - type: file
+      path: alerts/alerts.txt
+    # - type: webhook   # optional, needs network
+    #   url: https://example.invalid/hook
