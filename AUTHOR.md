@@ -6,10 +6,10 @@ He is the creator of G3E Vision, an initiative focused on developing lightweight
 
 - Affiliation: Independent Researcher
 - Country: Nigeria
-- Website: _(to be added by the author)_
-- GitHub: _(to be added by the author)_
-- Contact: _(to be added by the author)_
-- ORCID: _(to be added by the author, if any)_
+- Website: _https://gktech.gokafood.com_
+- GitHub: _https://github.com/Perfect-Aimers-Enterprise/_
+- Contact: _+234 913 5913 460_
+- ORCID: _0009-0004-5616-3084_
 
 > This profile is intentionally minimal and editable. It lists no publications, awards or
 > institutional appointments. Add only what is true and verifiable.
